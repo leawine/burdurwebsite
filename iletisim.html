@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Burdur tanıtım sayfası iletişim bilgileri, mesaj formu ve harita.">
+  <title>İletişim - Burdur Tanıtım Sayfası</title>
+  <style>
+    :root {
+      --ana-renk: #0b6e8a;
+      --koyu: #0a2f3c;
+      --vurgu: #f2a541;
+      --acik-zemin: #eef6f9;
+      --yazi: #2b3a42;
+      --beyaz: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--yazi);
+      line-height: 1.7;
+      background: var(--acik-zemin);
+      padding-top: 70px;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      height: 70px;
+      background: rgba(10, 47, 60, 0.95);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      color: var(--vurgu);
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .menu {
+      display: flex;
+      gap: 8px;
+    }
+
+    .menu a {
+      display: block;
+      color: var(--beyaz);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .menu a:hover,
+    .menu a.aktif {
+      background: var(--vurgu);
+      color: var(--koyu);
+    }
+
+    .sayfa-baslik {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: var(--koyu);
+      color: var(--beyaz);
+    }
+
+    .sayfa-baslik h1 {
+      font-size: 2.6rem;
+      margin-bottom: 8px;
+    }
+
+    .sayfa-baslik p {
+      color: var(--vurgu);
+    }
+
+    .icerik {
+      padding: 60px 8% 30px;
+    }
+
+    .iki-kolon {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .kutu {
+      background: var(--beyaz);
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .kutu h2 {
+      color: var(--koyu);
+      margin-bottom: 6px;
+    }
+
+    .cizgi {
+      width: 60px;
+      height: 4px;
+      background: var(--vurgu);
+      margin-bottom: 22px;
+      border-radius: 2px;
+    }
+
+    .bilgi-liste li {
+      padding: 14px 0;
+      border-bottom: 1px solid #dbe6eb;
+    }
+
+    .bilgi-liste li:last-child {
+      border-bottom: none;
+    }
+
+    .bilgi-liste span {
+      display: block;
+      color: var(--ana-renk);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .form label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: 600;
+      color: var(--koyu);
+    }
+
+    .form label:first-of-type {
+      margin-top: 0;
+    }
+
+    .form input,
+    .form textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #c5d3da;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .form input:focus,
+    .form textarea:focus {
+      outline: none;
+      border-color: var(--ana-renk);
+      box-shadow: 0 0 0 3px rgba(11, 110, 138, 0.2);
+    }
+
+    .buton {
+      display: inline-block;
+      margin-top: 22px;
+      background: var(--vurgu);
+      color: var(--koyu);
+      padding: 12px 32px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .buton:hover {
+      background: var(--koyu);
+      color: var(--beyaz);
+      transform: translateY(-3px);
+    }
+
+    .harita {
+      padding: 10px 8% 60px;
+    }
+
+    .harita-kutu {
+      background: var(--beyaz);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .harita-kutu h2 {
+      color: var(--koyu);
+      margin-bottom: 14px;
+    }
+
+    .harita-kutu iframe {
+      display: block;
+      width: 100%;
+      height: 450px;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    .footer {
+      background: var(--koyu);
+      color: #cfdde3;
+      padding: 50px 8% 20px;
+    }
+
+    .footer-ust {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer h4 {
+      color: var(--vurgu);
+      margin-bottom: 12px;
+    }
+
+    .footer li {
+      margin-bottom: 6px;
+    }
+
+    .footer a {
+      color: #cfdde3;
+      transition: color 0.3s;
+    }
+
+    .footer a:hover {
+      color: var(--vurgu);
+    }
+
+    .telif {
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 18px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      body {
+        padding-top: 100px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        justify-content: center;
+        height: auto;
+        padding: 8px 10px;
+      }
+
+      .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px;
+      }
+
+      .menu a {
+        padding: 5px 10px;
+        font-size: 0.85rem;
+      }
+
+      .iki-kolon {
+        grid-template-columns: 1fr;
+      }
+
+      .sayfa-baslik h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">Burdur</a>
+    <nav>
+      <ul class="menu">
+        <li><a href="burdurwebsite.html">Ana Sayfa</a></li>
+        <li><a href="index.html#hakkinda">Hakkında</a></li>
+        <li><a href="index.html#gezilecek">Gezilecek Yerler</a></li>
+        <li><a href="index.html#lezzetler">Lezzetler</a></li>
+        <li><a href="iletisim.html" class="aktif">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="sayfa-baslik">
+      <h1>İletişim</h1>
+      <p>Burdur'u ziyaret etmeden önce bize ulaşabilirsiniz.</p>
+    </div>
+
+    <section class="icerik">
+      <div class="iki-kolon">
+
+        <div class="kutu">
+          <h2>İletişim Bilgileri</h2>
+          <div class="cizgi"></div>
+          <ul class="bilgi-liste">
+            <li><span>Adres</span> Burdur Merkez / Burdur</li>
+            <li><span>Telefon</span> 0 (248) 000 00 00</li>
+            <li><span>E-posta</span> ornek@mail.com</li>
+            <li><span>Çalışma Saatleri</span> Hafta içi 09:00 - 17:00</li>
+          </ul>
+        </div>
+
+        <div class="kutu">
+          <h2>Mesaj Gönderin</h2>
+          <div class="cizgi"></div>
+          <form class="form" action="#" method="post">
+            <label for="ad">Adınız</label>
+            <input type="text" id="ad" name="ad" placeholder="Adınızı yazın">
+
+            <label for="eposta">E-posta</label>
+            <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com">
+
+            <label for="mesaj">Mesajınız</label>
+            <textarea id="mesaj" name="mesaj" rows="5" placeholder="Mesajınızı yazın"></textarea>
+
+            <button type="submit" class="buton">Gönder</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="harita">
+      <div class="harita-kutu">
+        <h2>Konum</h2>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d21229.726265784866!2d30.27032994406646!3d37.72395692034063!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14c42c1038052bdd%3A0x7f33fbee17399f8b!2sBurdur%2C%20Burdur%20Merkez%2FBurdur!5e0!3m2!1str!2str!4v1794044179899!5m2!1str!2str" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-ust">
+      <div>
+        <h4>Burdur</h4>
+        <p>Doğası, tarihi ve lezzetiyle keşfedilmeyi bekleyen şehir.</p>
+      </div>
+      <div>
+        <h4>Hızlı Bağlantılar</h4>
+        <ul>
+          <li><a href="index.html#hakkinda">Hakkında</a></li>
+          <li><a href="index.html#gezilecek">Gezilecek Yerler</a></li>
+          <li><a href="index.html#lezzetler">Lezzetler</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ders Projesi</h4>
+        <p>Web Tasarımının Temelleri<br>Burdur Mehmet Akif Ersoy Üniversitesi<br>Teknik Bilimler MYO</p>
+      </div>
+    </div>
+    <p class="telif">&copy; 2026 Burdur Tanıtım Sayfası - Tüm hakları saklıdır.</p>
+  </footer>
+
+</body>
+</html>
